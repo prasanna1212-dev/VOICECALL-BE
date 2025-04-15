@@ -5,7 +5,7 @@ const cors = require("cors");
 const dns = require("dns");
 const pool = require('./db');
 const app = express();
-const PORT = 5008;
+const PORT = 5001;
 
 app.use(cors());
 app.use(express.json());
@@ -558,4 +558,4 @@ app.get("/api/proxy/voicebroadcast/logs", async (req, res) => {
 // });
 
 
-app.listen(PORT, () => console.log(`Server running on port 172.30.6.12:${PORT}`));
+app.listen(PORT, () => console.log(`Server running on port 172.16.32.125:${PORT}`));
