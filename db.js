@@ -3,10 +3,10 @@ const { Pool } = require('pg');
 // PostgreSQL connection config
 const pool = new Pool({
   user: 'postgres',
-  host: '172.30.6.12',
-  database: 'voicecalls',
+  host: '172.16.32.100',
+  database: 'voicecallsproxy',
   password: 'P@ssw0rd',
-  port: 5000, // Default PostgreSQL port
+  port: 5432, // Default PostgreSQL port
 });
 
 
