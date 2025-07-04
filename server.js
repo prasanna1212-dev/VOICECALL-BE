@@ -6,11 +6,14 @@ const dns = require("dns");
 const pool = require('./db');
 const app = express();
 const PORT = 5001;
+const { scheduleJobs } = require("./dailyMailReport");
+const path = require('path');
 
 app.use(cors());
 app.use(express.json());
 app.use(bodyParser.json());
 app.use(bodyParser.urlencoded({ extended: true })); // required at top
+app.use('/reports', express.static(path.join(__dirname, 'reports')));
 
 // const mongoose = require("mongoose");
 // const  { VoiceLog, GatewayVoiceLog } = require("./models/VoiceLog");
@@ -211,6 +214,67 @@ app.get("/api/proxy/voicebroadcast/logs", async (req, res) => {
     res.status(500).json({ message: "Server error while fetching logs" });
   }
 });
+
+
+app.get("/api/report", async (req, res) => {
+  try {
+    const result = await pool.query(
+      "SELECT daily_time, weekly_day, weekly_time, monthly_date, monthly_time FROM report_schedule ORDER BY id DESC LIMIT 1"
+    );
+    if (result.rows.length === 0) {
+      return res.json({
+        dailyTime: null,
+        weeklyDay: "Monday",
+        weeklyTime: null,
+        monthlyDate: 1,
+        monthlyTime: null,
+      });
+    }
+    const row = result.rows[0];
+    res.json({
+      dailyTime: row.daily_time,
+      weeklyDay: row.weekly_day,
+      weeklyTime: row.weekly_time,
+      monthlyDate: row.monthly_date,
+      monthlyTime: row.monthly_time,
+    });
+  } catch (err) {
+    console.error("Error fetching report schedule", err);
+    res.status(500).json({ error: "Internal server error" });
+  }
+});
+
+// POST save schedule
+app.post("/api/report-schedule", async (req, res) => {
+  const { dailyTime, weeklyDay, weeklyTime, monthlyDate, monthlyTime } = req.body;
+
+  if (
+    !dailyTime ||
+    !weeklyDay ||
+    !weeklyTime ||
+    !monthlyDate ||
+    !monthlyTime
+  ) {
+    return res.status(400).json({ error: "Missing required fields" });
+  }
+
+  try {
+    await pool.query(
+      `INSERT INTO report_schedule (daily_time, weekly_day, weekly_time, monthly_date, monthly_time, updated_at)
+       VALUES ($1, $2, $3, $4, $5, CURRENT_TIMESTAMP)`,
+      [dailyTime, weeklyDay, weeklyTime, monthlyDate, monthlyTime]
+    );
+
+    // Reschedule cron jobs with new times
+    await scheduleJobs();
+
+    res.json({ message: "Schedule saved successfully" });
+  } catch (err) {
+    console.error("Error saving report schedule", err);
+    res.status(500).json({ error: "Internal server error" });
+  }
+});
+
 
 
 app.listen(PORT, () => console.log(`Server running on port 172.16.32.125:${PORT}`));
