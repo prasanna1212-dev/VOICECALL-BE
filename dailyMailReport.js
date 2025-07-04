@@ -12,12 +12,6 @@ require("dotenv").config();
 const pool = require("./db");
 const { generateEmailHtml, generateWeeklyEmailHtml, generateMonthlyEmailHtml, generateNoCallsEmailHtml } = require('./emailTemplate');
 
-// Force attachment in a different way
-if (typeof jsPDF.API.autoTable === 'undefined') {
-    const autoTable = require("jspdf-autotable");
-    autoTable(jsPDF);
-}
-
 const reportsDir = path.join(__dirname, 'reports');
 if (!fs.existsSync(reportsDir)) {
     fs.mkdirSync(reportsDir);
