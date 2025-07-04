@@ -71,7 +71,7 @@ const addFooter = (pdf, pageWidth, pageHeight) => {
 const sendDailyVoiceLogReport = async () => {
     try {
         console.log("📞 Fetching voice logs...");
-        const response = await fetch("http://172.50.8.101:5008/api/proxy/voicebroadcast/logs");
+        const response = await fetch("http://172.16.32.125:5001/api/proxy/voicebroadcast/logs");
         const logs = await response.json();
 
         const todayDate = dayjs().format("YYYY-MM-DD");
@@ -193,7 +193,7 @@ const sendDailyVoiceLogReport = async () => {
         console.log("✅ PDF generated:", pdfFileName);
 
         // Construct public URL for the PDF
-        const serverHost = 'http://172.50.8.101:5008';
+        const serverHost = 'http://172.16.32.125:5001';
         const pdfUrl = `${serverHost}/reports/Voice_Log_Report_${todayDate}.pdf`;
 
         // Generate email HTML with download link
@@ -237,7 +237,7 @@ const sendWeeklyVoiceLogReport = async () => {
     try {
         console.log("📞 Fetching voice logs for weekly report...");
 
-        const response = await fetch("http://172.50.8.101:5008/api/proxy/voicebroadcast/logs");
+        const response = await fetch("http://172.16.32.125:5001/api/proxy/voicebroadcast/logs");
         const logs = await response.json();
 
         // Calculate last 7 days range (including today)
@@ -363,7 +363,7 @@ const sendWeeklyVoiceLogReport = async () => {
         console.log("✅ Weekly PDF generated:", pdfFileName);
 
         // Construct public URL for the PDF
-        const serverHost = 'http://172.50.8.101:5008';
+        const serverHost = 'http://172.16.32.125:5001';
         const pdfUrl = `${serverHost}/reports/Voice_Log_Report_Weekly_${endDate.format('YYYY-MM-DD')}.pdf`;
 
         // Generate email HTML with download link using weekly template
@@ -407,7 +407,7 @@ const sendMonthlyVoiceLogReport = async () => {
     try {
         console.log("📞 Fetching voice logs for monthly report...");
 
-        const response = await fetch("http://172.50.8.101:5008/api/proxy/voicebroadcast/logs");
+        const response = await fetch("http://172.16.32.125:5001/api/proxy/voicebroadcast/logs");
         const logs = await response.json();
 
         // Calculate current month range
@@ -534,7 +534,7 @@ const sendMonthlyVoiceLogReport = async () => {
         console.log("✅ Monthly PDF generated:", pdfFileName);
 
         // Construct public URL for the PDF
-        const serverHost = 'http://172.50.8.101:5008';
+        const serverHost = 'http://172.16.32.125:5001';
         const pdfUrl = `${serverHost}/reports/Voice_Log_Report_Monthly_${endDate.format('YYYY-MM')}.pdf`;
 
         // Generate email HTML with download link using monthly template
