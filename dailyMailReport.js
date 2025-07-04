@@ -174,13 +174,13 @@ const sendDailyVoiceLogReport = async () => {
             margin: { top: 40, bottom: 40 }, // Leave space for header and footer
             didDrawPage: function (data) {
                 // Add header and footer to every page
-                addHeader(pdf, pageWidth, pageHeight); // Pass the parameters
-                addFooter(pdf, pageWidth, pageHeight); // Pass the parameters
+                addHeader(data.doc, pageWidth, pageHeight); // Pass the parameters
+                addFooter(data.doc, pageWidth, pageHeight); // Pass the parameters
                 
                 // Add page number
-                pdf.setFontSize(8);
-                pdf.setTextColor(100, 100, 100);
-                pdf.text(`Page ${data.pageNumber}`, pageWidth - 20, pageHeight - 10, { align: "right" });
+                data.doc.setFontSize(8);
+                data.doc.setTextColor(100, 100, 100);
+                data.doc.text(`Page ${data.pageNumber}`, pageWidth - 20, pageHeight - 10, { align: "right" });
             }
         });
 
@@ -345,13 +345,13 @@ const sendWeeklyVoiceLogReport = async () => {
             margin: { top: 40, bottom: 40 }, // Leave space for header and footer
             didDrawPage: function (data) {
                 // Add header and footer to every page
-                addHeader(pdf, pageWidth, pageHeight); // Pass the parameters
-                addFooter(pdf, pageWidth, pageHeight); // Pass the parameters
+                addHeader(data.doc, pageWidth, pageHeight); // Pass the parameters
+                addFooter(data.doc, pageWidth, pageHeight); // Pass the parameters
                 
                 // Add page number
-                pdf.setFontSize(8);
-                pdf.setTextColor(100, 100, 100);
-                pdf.text(`Page ${data.pageNumber}`, pageWidth - 20, pageHeight - 10, { align: "right" });
+                data.doc.setFontSize(8);
+                data.doc.setTextColor(100, 100, 100);
+                data.doc.text(`Page ${data.pageNumber}`, pageWidth - 20, pageHeight - 10, { align: "right" });
             }
         });
 
@@ -516,13 +516,13 @@ const sendMonthlyVoiceLogReport = async () => {
             margin: { top: 40, bottom: 40 }, // Leave space for header and footer
             didDrawPage: function (data) {
                 // Add header and footer to every page
-                addHeader(pdf, pageWidth, pageHeight); // Pass the parameters
-                addFooter(pdf, pageWidth, pageHeight); // Pass the parameters
+                addHeader(data.doc, pageWidth, pageHeight); // Pass the parameters
+                addFooter(data.doc, pageWidth, pageHeight); // Pass the parameters
                 
                 // Add page number
-                pdf.setFontSize(8);
-                pdf.setTextColor(100, 100, 100);
-                pdf.text(`Page ${data.pageNumber}`, pageWidth - 20, pageHeight - 10, { align: "right" });
+                data.doc.setFontSize(8);
+                data.doc.setTextColor(100, 100, 100);
+                data.doc.text(`Page ${data.pageNumber}`, pageWidth - 20, pageHeight - 10, { align: "right" });
             }
         });
 
