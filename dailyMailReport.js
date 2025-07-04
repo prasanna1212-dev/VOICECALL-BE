@@ -1,7 +1,7 @@
 const fetch = require("node-fetch");
 const nodemailer = require("nodemailer");
 const { jsPDF } = require("jspdf");
-require("jspdf-autotable"); 
+const { autoTable } = require("jspdf-autotable"); 
 const dayjs = require("dayjs");
 const isBetween = require("dayjs/plugin/isBetween");
 dayjs.extend(isBetween);
@@ -153,7 +153,7 @@ const sendDailyVoiceLogReport = async () => {
             log.duration || "0",
         ]);
 
-        pdf.autoTable({
+        autoTable({
             startY: 65,
             head: [
                 [
@@ -324,7 +324,7 @@ const sendWeeklyVoiceLogReport = async () => {
             log.duration || "0",
         ]);
 
-        pdf.autoTable({
+        autoTable({
             startY: 65,
             head: [
                 [
@@ -495,7 +495,7 @@ const sendMonthlyVoiceLogReport = async () => {
             log.duration || "0",
         ]);
 
-        pdf.autoTable({
+        autoTable({
             startY: 65,
             head: [
                 [
