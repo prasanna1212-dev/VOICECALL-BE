@@ -153,7 +153,7 @@ const sendDailyVoiceLogReport = async () => {
             log.duration || "0",
         ]);
 
-        autoTable({
+        autoTable(pdf,{
             startY: 65,
             head: [
                 [
@@ -326,7 +326,7 @@ const sendWeeklyVoiceLogReport = async () => {
             log.duration || "0",
         ]);
 
-        autoTable({
+        autoTable(pdf,{
             startY: 65,
             head: [
                 [
@@ -499,7 +499,7 @@ const sendMonthlyVoiceLogReport = async () => {
             log.duration || "0",
         ]);
 
-        autoTable({
+        autoTable(pdf,{
             startY: 65,
             head: [
                 [
