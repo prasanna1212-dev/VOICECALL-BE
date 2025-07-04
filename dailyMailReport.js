@@ -1,7 +1,10 @@
 const fetch = require("node-fetch");
 const nodemailer = require("nodemailer");
+// const { jsPDF } = require("jspdf");
+// require("jspdf-autotable"); 
 const { jsPDF } = require("jspdf");
-require("jspdf-autotable"); // attaches autoTable directly to jsPDF
+const autoTable = require("jspdf-autotable");
+autoTable(jsPDF);
 const dayjs = require("dayjs");
 const isBetween = require("dayjs/plugin/isBetween");
 dayjs.extend(isBetween);
