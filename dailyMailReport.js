@@ -173,14 +173,16 @@ const sendDailyVoiceLogReport = async () => {
             headStyles: { fillColor: [248, 249, 250], textColor: [80, 80, 80] },
             margin: { top: 40, bottom: 40 }, // Leave space for header and footer
             didDrawPage: function (data) {
-                // Add header and footer to every page
-                addHeader(data.doc, pageWidth, pageHeight); // Pass the parameters
-                addFooter(data.doc, pageWidth, pageHeight); // Pass the parameters
-                
-                // Add page number
-                data.doc.setFontSize(8);
-                data.doc.setTextColor(100, 100, 100);
-                data.doc.text(`Page ${data.pageNumber}`, pageWidth - 20, pageHeight - 10, { align: "right" });
+                const doc = data.doc;
+                const pageWidth = doc.internal.pageSize.getWidth();
+                const pageHeight = doc.internal.pageSize.getHeight();
+
+                addHeader(doc, pageWidth, pageHeight);
+                addFooter(doc, pageWidth, pageHeight);
+
+                doc.setFontSize(8);
+                doc.setTextColor(100, 100, 100);
+                doc.text(`Page ${data.pageNumber}`, pageWidth - 20, pageHeight - 10, { align: "right" });
             }
         });
 
@@ -344,14 +346,16 @@ const sendWeeklyVoiceLogReport = async () => {
             headStyles: { fillColor: [248, 249, 250], textColor: [80, 80, 80] },
             margin: { top: 40, bottom: 40 }, // Leave space for header and footer
             didDrawPage: function (data) {
-                // Add header and footer to every page
-                addHeader(data.doc, pageWidth, pageHeight); // Pass the parameters
-                addFooter(data.doc, pageWidth, pageHeight); // Pass the parameters
-                
-                // Add page number
-                data.doc.setFontSize(8);
-                data.doc.setTextColor(100, 100, 100);
-                data.doc.text(`Page ${data.pageNumber}`, pageWidth - 20, pageHeight - 10, { align: "right" });
+                const doc = data.doc;
+                const pageWidth = doc.internal.pageSize.getWidth();
+                const pageHeight = doc.internal.pageSize.getHeight();
+
+                addHeader(doc, pageWidth, pageHeight);
+                addFooter(doc, pageWidth, pageHeight);
+
+                doc.setFontSize(8);
+                doc.setTextColor(100, 100, 100);
+                doc.text(`Page ${data.pageNumber}`, pageWidth - 20, pageHeight - 10, { align: "right" });
             }
         });
 
@@ -515,14 +519,16 @@ const sendMonthlyVoiceLogReport = async () => {
             headStyles: { fillColor: [248, 249, 250], textColor: [80, 80, 80] },
             margin: { top: 40, bottom: 40 }, // Leave space for header and footer
             didDrawPage: function (data) {
-                // Add header and footer to every page
-                addHeader(data.doc, pageWidth, pageHeight); // Pass the parameters
-                addFooter(data.doc, pageWidth, pageHeight); // Pass the parameters
-                
-                // Add page number
-                data.doc.setFontSize(8);
-                data.doc.setTextColor(100, 100, 100);
-                data.doc.text(`Page ${data.pageNumber}`, pageWidth - 20, pageHeight - 10, { align: "right" });
+                const doc = data.doc;
+                const pageWidth = doc.internal.pageSize.getWidth();
+                const pageHeight = doc.internal.pageSize.getHeight();
+
+                addHeader(doc, pageWidth, pageHeight);
+                addFooter(doc, pageWidth, pageHeight);
+
+                doc.setFontSize(8);
+                doc.setTextColor(100, 100, 100);
+                doc.text(`Page ${data.pageNumber}`, pageWidth - 20, pageHeight - 10, { align: "right" });
             }
         });
 
