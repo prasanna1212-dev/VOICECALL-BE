@@ -8,12 +8,14 @@ const app = express();
 const PORT = 5001;
 const { scheduleJobs } = require("./dailyMailReport");
 const path = require('path');
+const overallReportRoute = require("./overallReport");
 
 app.use(cors());
 app.use(express.json());
 app.use(bodyParser.json());
 app.use(bodyParser.urlencoded({ extended: true })); // required at top
 app.use('/reports', express.static(path.join(__dirname, 'reports')));
+app.use('/api', overallReportRoute);
 
 // const mongoose = require("mongoose");
 // const  { VoiceLog, GatewayVoiceLog } = require("./models/VoiceLog");
@@ -206,9 +208,40 @@ app.get("/api/proxy/voicebroadcast/logs", async (req, res) => {
     }
 
     query += " ORDER BY created_at DESC";
-
     const { rows } = await pool.query(query, values);
-    res.status(200).json(rows);
+
+    // Fetch all student data
+    const studentRes = await axios.get("http://172.50.8.76:5000/VMS/student_data");
+    const students = studentRes.data; // this is an array
+
+    const normalize = (num) => num?.replace(/\D/g, "");
+
+    const enrichedRows = await Promise.all(
+      rows.map(async (log) => {
+        const logNumber = normalize(log.contact_number);
+
+        const matchingStudent = students.find(
+          (student) => normalize(student.mobile_phone) === logNumber
+        );
+
+        if (matchingStudent) {
+          const name = matchingStudent.name || matchingStudent.first_name || "-";
+
+          // Update DB
+          await pool.query(
+            "UPDATE gateway_voice_logs SET name = $1 WHERE systemuniqueid = $2",
+            [name, log.systemuniqueid]
+          );
+
+          return { ...log, name };
+        }
+
+        // If no match found, set name to "-"
+        return { ...log, name: "-" };
+      })
+    );
+
+    res.status(200).json(enrichedRows);
   } catch (error) {
     console.error("Error fetching voice logs:", error);
     res.status(500).json({ message: "Server error while fetching logs" });
