@@ -1,25 +1,24 @@
-// routes/reportOverall.js
 const express = require("express");
 const router = express.Router();
 const fetch = require("node-fetch");
 const { jsPDF } = require("jspdf");
-require("jspdf-autotable");
+const autoTable = require("jspdf-autotable");
+require("dayjs/plugin/customParseFormat");
 const dayjs = require("dayjs");
 const customParseFormat = require("dayjs/plugin/customParseFormat");
 dayjs.extend(customParseFormat);
 const fs = require("fs");
 const path = require("path");
 
-// Asset paths (adjust if needed)
+// Asset paths
 const reportsDir = path.join(__dirname, 'reports');
 if (!fs.existsSync(reportsDir)) {
     fs.mkdirSync(reportsDir);
 }
-
 const kgnlogoPath = path.join(__dirname, "assets", "kgisledu.png");
 const signaturePath = path.join(__dirname, "assets", "signature.jfif");
 
-// Helper: Header
+// Header
 const addHeader = (pdf, pageWidth, pageHeight) => {
     const logoData = fs.readFileSync(kgnlogoPath).toString("base64");
     pdf.addImage(`data:image/png;base64,${logoData}`, "PNG", 10, 7, 50, 15);
@@ -34,7 +33,7 @@ const addHeader = (pdf, pageWidth, pageHeight) => {
     pdf.text("Website: www.kgisl.com", 125, 34);
 };
 
-// Helper: Footer
+// Footer
 const addFooter = (pdf, pageWidth, pageHeight) => {
     const footerY = pageHeight - 35;
     pdf.setDrawColor(200, 0, 0);
@@ -72,34 +71,29 @@ router.get("/proxy/voicebroadcast/report-overall", async (req, res) => {
         const pageWidth = pdf.internal.pageSize.getWidth();
         const pageHeight = pdf.internal.pageSize.getHeight();
 
-        // Title and watermark
+        // Title
         pdf.setFontSize(18);
         pdf.setFont("helvetica", "bold");
         pdf.setTextColor("#505458");
-        pdf.setFontSize(16);
-        pdf.setFont("helvetica", "bold");
-        pdf.setTextColor("#505458");
-
         pdf.text("Cumulative Voice Call Log", pageWidth / 2, 50, { align: "center" });
-        const customFormat = "DD-MMM-YYYY h:mm:ss A";
 
+        const customFormat = "DD-MMM-YYYY h:mm:ss A";
         const sortedLogs = logs
-            .filter(log => log.time_start) // safety check
+            .filter(log => log.time_start)
             .sort((a, b) =>
                 dayjs(a.time_start, customFormat).toDate() - dayjs(b.time_start, customFormat).toDate()
             );
 
-        const earliestDate = sortedLogs[0]?.time_start;
-        const formattedStartDate = earliestDate
-            ? dayjs(earliestDate, customFormat).format("MMMM D, YYYY")
+        const formattedStartDate = sortedLogs[0]?.time_start
+            ? dayjs(sortedLogs[0].time_start, customFormat).format("MMMM D, YYYY")
             : "Unknown";
 
-            pdf.setFontSize(12);
-            pdf.setFont("helvetica", "normal");
-            pdf.setTextColor("#6c757d");
-            pdf.text(`Report up to ${dayjs().format("MMMM D, YYYY")}`, pageWidth / 2, 58, { align: "center" });
+        pdf.setFontSize(12);
+        pdf.setFont("helvetica", "normal");
+        pdf.setTextColor("#6c757d");
+        pdf.text(`Report up to ${dayjs().format("MMMM D, YYYY")}`, pageWidth / 2, 58, { align: "center" });
 
-
+        // Watermark
         pdf.setTextColor(200, 200, 200);
         pdf.setFontSize(50);
         pdf.setFont("helvetica", "bold");
@@ -109,8 +103,9 @@ router.get("/proxy/voicebroadcast/report-overall", async (req, res) => {
         pdf.restoreGraphicsState();
         pdf.setTextColor(0, 0, 0);
 
-        // Table
+        // Table content
         const tableData = logs.map((log) => [
+            log.name || "-",
             log.contact_number || "-",
             log.status || "-",
             log.report || "-",
@@ -121,34 +116,38 @@ router.get("/proxy/voicebroadcast/report-overall", async (req, res) => {
             log.duration || "0",
         ]);
 
-        pdf.autoTable({
+        autoTable(pdf, {
             startY: 65,
-            head: [
-                [
-                    "Contact Number",
-                    "Status",
-                    "Report",
-                    "Start",
-                    "Connect",
-                    "End",
-                    "DTMF",
-                    "Duration (s)",
-                ],
-            ],
+            head: [[
+                "Name",
+                "Contact Number",
+                "Status",
+                "Report",
+                "Start",
+                "Connect",
+                "End",
+                "DTMF",
+                "Duration (s)",
+            ]],
             body: tableData,
             styles: { fontSize: 8, cellPadding: 3 },
             headStyles: { fillColor: [248, 249, 250], textColor: [80, 80, 80] },
             margin: { top: 40, bottom: 40 },
             didDrawPage: function (data) {
-                addHeader(pdf, pageWidth, pageHeight);
-                addFooter(pdf, pageWidth, pageHeight);
-                pdf.setFontSize(8);
-                pdf.setTextColor(100, 100, 100);
-                pdf.text(`Page ${data.pageNumber}`, pageWidth - 20, pageHeight - 10, { align: "right" });
+                const doc = data.doc;
+                const pageWidth = doc.internal.pageSize.getWidth();
+                const pageHeight = doc.internal.pageSize.getHeight();
+
+                addHeader(doc, pageWidth, pageHeight);
+                addFooter(doc, pageWidth, pageHeight);
+
+                doc.setFontSize(8);
+                doc.setTextColor(100, 100, 100);
+                doc.text(`Page ${data.pageNumber}`, pageWidth - 20, pageHeight - 10, { align: "right" });
             },
         });
 
-        // Save file
+        // Save PDF
         const fileName = `Voice_Log_Report_Overall_${dayjs().format("YYYY-MM-DD")}.pdf`;
         const pdfPath = path.join(reportsDir, fileName);
         fs.writeFileSync(pdfPath, Buffer.from(pdf.output("arraybuffer")));
