@@ -112,7 +112,6 @@ router.get("/proxy/voicebroadcast/report-overall", async (req, res) => {
         // Table
         const tableData = logs.map((log) => [
             log.contact_number || "-",
-            log.name || "-",
             log.status || "-",
             log.report || "-",
             log.time_start || "-",
@@ -127,7 +126,6 @@ router.get("/proxy/voicebroadcast/report-overall", async (req, res) => {
             head: [
                 [
                     "Contact Number",
-                    "Name",
                     "Status",
                     "Report",
                     "Start",
