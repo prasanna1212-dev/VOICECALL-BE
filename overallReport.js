@@ -58,7 +58,7 @@ router.get("/proxy/voicebroadcast/report-overall", async (req, res) => {
     try {
         console.log("📞 Generating overall voice log report...");
 
-        const response = await fetch("http://172.50.8.101:5008/api/proxy/voicebroadcast/logs");
+        const response = await fetch("http://172.16.32.125:5001/api/proxy/voicebroadcast/logs");
         const logs = await response.json();
 
         if (!logs || logs.length === 0) {
@@ -155,7 +155,7 @@ router.get("/proxy/voicebroadcast/report-overall", async (req, res) => {
         const pdfPath = path.join(reportsDir, fileName);
         fs.writeFileSync(pdfPath, Buffer.from(pdf.output("arraybuffer")));
 
-        const serverHost = "http://172.50.8.101:5008";
+        const serverHost = "http://172.16.32.125:5001";
         res.json({ status: "success", url: `${serverHost}/reports/${fileName}` });
 
     } catch (error) {
