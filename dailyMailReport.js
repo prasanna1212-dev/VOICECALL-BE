@@ -144,7 +144,6 @@ const sendDailyVoiceLogReport = async () => {
         const tableData = todayLogs.map((log) => [
             // log.systemuniqueid || "-",
             log.contact_number || "-",
-            log.name || "-",
             log.status || "-",
             log.report || "-",
             log.time_start || "-",
@@ -160,7 +159,6 @@ const sendDailyVoiceLogReport = async () => {
                 [
                     // "Unique ID",
                     "Contact Number", 
-                    "Name",
                     "Status",
                     "Report",
                     "Start",
@@ -319,7 +317,6 @@ const sendWeeklyVoiceLogReport = async () => {
         const tableData = weeklyLogs.map((log) => [
             // log.systemuniqueid || "-",
             log.contact_number || "-",
-            log.name || "-",
             log.status || "-",
             log.report || "-",
             log.time_start || "-",
@@ -335,7 +332,6 @@ const sendWeeklyVoiceLogReport = async () => {
                 [
                     // "Unique ID",
                     "Contact Number",
-                    "Name",
                     "Status",
                     "Report",
                     "Start",
@@ -494,7 +490,6 @@ const sendMonthlyVoiceLogReport = async () => {
         const tableData = monthlyLogs.map((log) => [
             // log.systemuniqueid || "-",
             log.contact_number || "-",
-            log.name || "-",
             log.status || "-",
             log.report || "-",
             log.time_start || "-",
@@ -510,7 +505,6 @@ const sendMonthlyVoiceLogReport = async () => {
                 [
                     // "Unique ID",
                     "Contact Number", 
-                    "Name",
                     "Status",
                     "Report",
                     "Start",
