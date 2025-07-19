@@ -23,7 +23,7 @@ const SMTP_HOST = process.env.ZIMBRA_HOST_IP;
 const SMTP_PORT = parseInt(process.env.ZIMBRA_PORT, 10) || 25;
 
 // Asset paths
-const kgnlogoPath = path.join(__dirname, "assets", "kgisl_logo.png");
+const kgnlogoPath = path.join(__dirname, "assets", "kgisledu.png");
 const signaturePath = path.join(__dirname, "assets", "signature.jfif");
 
 // Store cron jobs so we can cancel/reschedule
@@ -39,7 +39,7 @@ const addHeader = (pdf, pageWidth, pageHeight) => {
     pdf.addImage(`data:image/png;base64,${logoData}`, "PNG", 10, 7, 50, 15);
     pdf.setFontSize(12);
     pdf.setTextColor(45, 54, 142);
-    pdf.text("KG Information Systems Private Limited", 125, 10);
+    pdf.text("KGISL TRUST", 125, 10);
     pdf.setFontSize(10);
     pdf.setTextColor(0, 0, 0);
     pdf.text("No.365, KGISL Campus, Thudiyalur Road,", 125, 16);
@@ -144,6 +144,7 @@ const sendDailyVoiceLogReport = async () => {
         const tableData = todayLogs.map((log) => [
             // log.systemuniqueid || "-",
             log.contact_number || "-",
+            log.name || "-",
             log.status || "-",
             log.report || "-",
             log.time_start || "-",
@@ -159,6 +160,7 @@ const sendDailyVoiceLogReport = async () => {
                 [
                     // "Unique ID",
                     "Contact Number", 
+                    "Name",
                     "Status",
                     "Report",
                     "Start",
@@ -317,6 +319,7 @@ const sendWeeklyVoiceLogReport = async () => {
         const tableData = weeklyLogs.map((log) => [
             // log.systemuniqueid || "-",
             log.contact_number || "-",
+            log.name || "-",
             log.status || "-",
             log.report || "-",
             log.time_start || "-",
@@ -331,7 +334,8 @@ const sendWeeklyVoiceLogReport = async () => {
             head: [
                 [
                     // "Unique ID",
-                    "Contact Number", 
+                    "Contact Number",
+                    "Name",
                     "Status",
                     "Report",
                     "Start",
@@ -490,6 +494,7 @@ const sendMonthlyVoiceLogReport = async () => {
         const tableData = monthlyLogs.map((log) => [
             // log.systemuniqueid || "-",
             log.contact_number || "-",
+            log.name || "-",
             log.status || "-",
             log.report || "-",
             log.time_start || "-",
@@ -505,6 +510,7 @@ const sendMonthlyVoiceLogReport = async () => {
                 [
                     // "Unique ID",
                     "Contact Number", 
+                    "Name",
                     "Status",
                     "Report",
                     "Start",
